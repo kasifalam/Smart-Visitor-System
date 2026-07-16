@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /visitor_faces/{fileName} {
+      allow read: if true; // public read so face images can render in the admin dashboard
+      allow write: if false; // uploads only via backend Admin SDK
+    }
+  }
+}
